@@ -11,15 +11,11 @@
 	"icon": "assets/overcooked-piechart/icon.png",
 	"environment": "*",
 	"entrypoints": {
-		"main": [
-			"overcooked_industries.overcooked_piechart.OvercookedPiechart"
-		],
 		"client": [
 			"overcooked_industries.overcooked_piechart.client.OvercookedPiechartClient"
 		]
 	},
 	"mixins": [
-		"overcooked-piechart.mixins.json",
 		{
 			"config": "overcooked-piechart.client.mixins.json",
 			"environment": "client"
