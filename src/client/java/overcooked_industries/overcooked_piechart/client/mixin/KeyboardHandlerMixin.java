@@ -13,8 +13,9 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(KeyboardHandler.class)
 public class KeyboardHandlerMixin {
 	@WrapOperation(at = @At(value = "INVOKE", target = "Lnet/minecraft/client/input/KeyEvent;getDigit()I"), method = "keyPress")
-	private int init0(KeyEvent instance, Operation<Integer> original) {
+	private int allowMultipleDigitsWhenPressingCTRL(KeyEvent instance, Operation<Integer> original) {
 		int mod_add_value = 0;
+		//TODO: Un-hardcode this keybind
 		if (InputConstants.isKeyDown(Minecraft.getInstance().getWindow(), GLFW.GLFW_KEY_LEFT_CONTROL)) {
 			mod_add_value += 10;
 		}
